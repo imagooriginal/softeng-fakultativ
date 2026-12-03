@@ -1,0 +1,408 @@
+[
+  {
+    "id": "E01",
+    "split": "eval",
+    "answerable": true,
+    "order_sensitive": false,
+    "sql": "SELECT COUNT(*) FROM receipts"
+  },
+  {
+    "id": "E02",
+    "split": "eval",
+    "answerable": true,
+    "order_sensitive": false,
+    "sql": "SELECT COUNT(*) FROM receipts WHERE is_refund = 0"
+  },
+  {
+    "id": "E03",
+    "split": "eval",
+    "answerable": true,
+    "order_sensitive": false,
+    "sql": "SELECT ROUND(COALESCE(SUM(total_amount), 0), 2) FROM receipts"
+  },
+  {
+    "id": "E04",
+    "split": "eval",
+    "answerable": true,
+    "order_sensitive": false,
+    "sql": "SELECT ROUND(COALESCE(SUM(total_amount), 0), 2) FROM receipts WHERE is_refund = 0"
+  },
+  {
+    "id": "E05",
+    "split": "eval",
+    "answerable": true,
+    "order_sensitive": false,
+    "sql": "SELECT COUNT(*) FROM merchants WHERE city = 'Austin'"
+  },
+  {
+    "id": "E06",
+    "split": "eval",
+    "answerable": true,
+    "order_sensitive": false,
+    "sql": "SELECT DISTINCT city FROM merchants"
+  },
+  {
+    "id": "E07",
+    "split": "eval",
+    "answerable": true,
+    "order_sensitive": false,
+    "sql": "SELECT COUNT(*) FROM line_items WHERE quantity > 2"
+  },
+  {
+    "id": "E08",
+    "split": "eval",
+    "answerable": true,
+    "order_sensitive": false,
+    "sql": "SELECT ROUND(COALESCE(SUM(line_total), 0), 2) FROM line_items WHERE line_total > 0"
+  },
+  {
+    "id": "E09",
+    "split": "eval",
+    "answerable": true,
+    "order_sensitive": false,
+    "sql": "SELECT COUNT(*) FROM receipts WHERE is_refund = 0 AND total_amount > 100"
+  },
+  {
+    "id": "E10",
+    "split": "eval",
+    "answerable": true,
+    "order_sensitive": false,
+    "sql": "SELECT MIN(purchase_date) FROM receipts"
+  },
+  {
+    "id": "E11",
+    "split": "eval",
+    "answerable": true,
+    "order_sensitive": false,
+    "sql": "SELECT ROUND(COALESCE(SUM(total_amount), 0), 2) FROM receipts WHERE strftime('%Y-%m', purchase_date) = '2025-03'"
+  },
+  {
+    "id": "E12",
+    "split": "eval",
+    "answerable": true,
+    "order_sensitive": false,
+    "sql": "SELECT COUNT(*) FROM receipts WHERE is_refund = 0 AND strftime('%Y-%m', purchase_date) = '2025-07'"
+  },
+  {
+    "id": "E13",
+    "split": "eval",
+    "answerable": true,
+    "order_sensitive": false,
+    "sql": "SELECT ROUND(COALESCE(SUM(total_amount), 0), 2) FROM receipts WHERE purchase_date BETWEEN '2025-01-01' AND '2025-03-31'"
+  },
+  {
+    "id": "E14",
+    "split": "eval",
+    "answerable": true,
+    "order_sensitive": false,
+    "sql": "SELECT ROUND(COALESCE(SUM(total_amount), 0), 2) FROM receipts WHERE is_refund = 0 AND purchase_date BETWEEN '2025-04-01' AND '2025-06-30'"
+  },
+  {
+    "id": "E15",
+    "split": "eval",
+    "answerable": true,
+    "order_sensitive": false,
+    "sql": "SELECT COUNT(*) FROM receipts WHERE purchase_date BETWEEN '2025-07-01' AND '2025-09-30'"
+  },
+  {
+    "id": "E16",
+    "split": "eval",
+    "answerable": true,
+    "order_sensitive": true,
+    "sql": "SELECT strftime('%Y-%m', purchase_date) AS month, ROUND(COALESCE(SUM(total_amount), 0), 2) AS net_spent FROM receipts GROUP BY month ORDER BY month"
+  },
+  {
+    "id": "E17",
+    "split": "eval",
+    "answerable": true,
+    "order_sensitive": false,
+    "sql": "SELECT COUNT(*) FROM receipts WHERE is_refund = 0 AND strftime('%Y-%m', purchase_date) = '2025-12'"
+  },
+  {
+    "id": "E18",
+    "split": "eval",
+    "answerable": true,
+    "order_sensitive": false,
+    "sql": "SELECT ROUND(COALESCE(SUM(total_amount), 0), 2) FROM receipts WHERE purchase_date BETWEEN '2025-01-01' AND '2025-06-30'"
+  },
+  {
+    "id": "E19",
+    "split": "eval",
+    "answerable": true,
+    "order_sensitive": false,
+    "sql": "SELECT strftime('%Y-%m', purchase_date) AS month, ROUND(SUM(total_amount), 2) AS net_spent FROM receipts GROUP BY month ORDER BY net_spent DESC LIMIT 1"
+  },
+  {
+    "id": "E20",
+    "split": "eval",
+    "answerable": true,
+    "order_sensitive": true,
+    "sql": "SELECT strftime('%Y-%m', purchase_date) AS month, COUNT(*) AS receipt_count FROM receipts WHERE purchase_date BETWEEN '2025-10-01' AND '2025-12-31' GROUP BY month ORDER BY month"
+  },
+  {
+    "id": "E21",
+    "split": "eval",
+    "answerable": true,
+    "order_sensitive": false,
+    "sql": "SELECT ROUND(COALESCE(SUM(li.line_total), 0), 2) FROM line_items li JOIN categories c ON li.category_id = c.id WHERE c.name = 'Groceries'"
+  },
+  {
+    "id": "E22",
+    "split": "eval",
+    "answerable": true,
+    "order_sensitive": false,
+    "sql": "SELECT ROUND(COALESCE(SUM(li.line_total), 0), 2) FROM line_items li JOIN categories c ON li.category_id = c.id WHERE c.name = 'Dining'"
+  },
+  {
+    "id": "E23",
+    "split": "eval",
+    "answerable": true,
+    "order_sensitive": false,
+    "sql": "SELECT ROUND(COALESCE(SUM(r.total_amount), 0), 2) FROM receipts r JOIN merchants m ON r.merchant_id = m.id WHERE m.city = 'Austin'"
+  },
+  {
+    "id": "E24",
+    "split": "eval",
+    "answerable": true,
+    "order_sensitive": false,
+    "sql": "SELECT COUNT(*) FROM receipts r JOIN merchants m ON r.merchant_id = m.id WHERE m.city = 'Chicago' AND r.is_refund = 0"
+  },
+  {
+    "id": "E25",
+    "split": "eval",
+    "answerable": true,
+    "order_sensitive": false,
+    "sql": "SELECT c.name, ROUND(COALESCE(SUM(li.line_total), 0), 2) FROM categories c LEFT JOIN line_items li ON c.id = li.category_id GROUP BY c.id, c.name"
+  },
+  {
+    "id": "E26",
+    "split": "eval",
+    "answerable": true,
+    "order_sensitive": false,
+    "sql": "SELECT ROUND(COALESCE(SUM(r.total_amount), 0), 2) FROM receipts r JOIN merchants m ON r.merchant_id = m.id WHERE m.name = 'FreshMart'"
+  },
+  {
+    "id": "E27",
+    "split": "eval",
+    "answerable": true,
+    "order_sensitive": false,
+    "sql": "SELECT COUNT(*) FROM line_items li JOIN categories c ON li.category_id = c.id JOIN receipts r ON li.receipt_id = r.id WHERE c.name = 'Electronics' AND r.is_refund = 0"
+  },
+  {
+    "id": "E28",
+    "split": "eval",
+    "answerable": true,
+    "order_sensitive": false,
+    "sql": "SELECT m.name, c.name FROM merchants m JOIN categories c ON m.default_category_id = c.id"
+  },
+  {
+    "id": "E29",
+    "split": "eval",
+    "answerable": true,
+    "order_sensitive": false,
+    "sql": "SELECT m.city, ROUND(COALESCE(SUM(r.total_amount), 0), 2) FROM receipts r JOIN merchants m ON r.merchant_id = m.id GROUP BY m.city"
+  },
+  {
+    "id": "E30",
+    "split": "eval",
+    "answerable": true,
+    "order_sensitive": false,
+    "sql": "SELECT ROUND(COALESCE(SUM(li.line_total), 0), 2) FROM line_items li JOIN categories c ON li.category_id = c.id JOIN receipts r ON li.receipt_id = r.id WHERE c.name = 'Pharmacy' AND strftime('%Y', r.purchase_date) = '2025'"
+  },
+  {
+    "id": "E31",
+    "split": "eval",
+    "answerable": true,
+    "order_sensitive": false,
+    "sql": "SELECT COUNT(DISTINCT r.merchant_id) FROM receipts r JOIN merchants m ON r.merchant_id = m.id WHERE m.city = 'Seattle' AND r.is_refund = 0"
+  },
+  {
+    "id": "E32",
+    "split": "eval",
+    "answerable": true,
+    "order_sensitive": false,
+    "sql": "SELECT ROUND(COALESCE(SUM(li.line_total), 0), 2) FROM line_items li JOIN categories c ON li.category_id = c.id JOIN receipts r ON li.receipt_id = r.id JOIN merchants m ON r.merchant_id = m.id WHERE c.name = 'Clothing' AND m.city = 'Denver' AND r.is_refund = 0"
+  },
+  {
+    "id": "E33",
+    "split": "eval",
+    "answerable": true,
+    "order_sensitive": false,
+    "sql": "SELECT ROUND(AVG(total_amount), 2) FROM receipts WHERE is_refund = 0"
+  },
+  {
+    "id": "E34",
+    "split": "eval",
+    "answerable": true,
+    "order_sensitive": false,
+    "sql": "SELECT ROUND(MAX(total_amount), 2) FROM receipts WHERE is_refund = 0"
+  },
+  {
+    "id": "E35",
+    "split": "eval",
+    "answerable": true,
+    "order_sensitive": false,
+    "sql": "SELECT m.name, ROUND(SUM(r.total_amount), 2) AS net_spent FROM receipts r JOIN merchants m ON r.merchant_id = m.id GROUP BY m.id, m.name ORDER BY net_spent DESC LIMIT 1"
+  },
+  {
+    "id": "E36",
+    "split": "eval",
+    "answerable": true,
+    "order_sensitive": true,
+    "sql": "SELECT c.name, ROUND(SUM(li.line_total), 2) AS net_spent FROM line_items li JOIN categories c ON li.category_id = c.id GROUP BY c.id, c.name ORDER BY net_spent DESC LIMIT 3"
+  },
+  {
+    "id": "E37",
+    "split": "eval",
+    "answerable": true,
+    "order_sensitive": false,
+    "sql": "SELECT m.name, ROUND(SUM(r.total_amount), 2) AS net_spent FROM receipts r JOIN merchants m ON r.merchant_id = m.id GROUP BY m.id, m.name HAVING SUM(r.total_amount) > 500"
+  },
+  {
+    "id": "E38",
+    "split": "eval",
+    "answerable": true,
+    "order_sensitive": false,
+    "sql": "SELECT c.name, COUNT(*) AS item_count FROM line_items li JOIN categories c ON li.category_id = c.id GROUP BY c.id, c.name HAVING COUNT(*) > 40"
+  },
+  {
+    "id": "E39",
+    "split": "eval",
+    "answerable": true,
+    "order_sensitive": false,
+    "sql": "SELECT ROUND(AVG(li.unit_price), 2) FROM line_items li JOIN categories c ON li.category_id = c.id JOIN receipts r ON li.receipt_id = r.id WHERE c.name = 'Electronics' AND r.is_refund = 0"
+  },
+  {
+    "id": "E40",
+    "split": "eval",
+    "answerable": true,
+    "order_sensitive": false,
+    "sql": "SELECT m.city, COUNT(*) AS receipt_count FROM receipts r JOIN merchants m ON r.merchant_id = m.id WHERE r.is_refund = 0 GROUP BY m.city HAVING COUNT(*) >= 25"
+  },
+  {
+    "id": "E41",
+    "split": "eval",
+    "answerable": true,
+    "order_sensitive": false,
+    "sql": "SELECT ROUND(COALESCE(SUM(total_amount), 0), 2) FROM receipts WHERE strftime('%Y-%m', purchase_date) = '2025-12'"
+  },
+  {
+    "id": "E42",
+    "split": "eval",
+    "answerable": true,
+    "order_sensitive": false,
+    "sql": "SELECT ROUND(COALESCE(SUM(total_amount), 0), 2) FROM receipts WHERE purchase_date BETWEEN '2025-03-01' AND '2025-05-31'"
+  },
+  {
+    "id": "E43",
+    "split": "eval",
+    "answerable": true,
+    "order_sensitive": false,
+    "sql": "SELECT COUNT(*) FROM receipts WHERE is_refund = 0 AND purchase_date BETWEEN '2025-10-01' AND '2025-12-31'"
+  },
+  {
+    "id": "E44",
+    "split": "eval",
+    "answerable": true,
+    "order_sensitive": false,
+    "sql": "SELECT ROUND(COALESCE(ABS(SUM(total_amount)), 0), 2) FROM receipts WHERE is_refund = 1"
+  },
+  {
+    "id": "E45",
+    "split": "eval",
+    "answerable": true,
+    "order_sensitive": false,
+    "sql": "SELECT m.name, COUNT(*) AS refund_count FROM receipts r JOIN merchants m ON r.merchant_id = m.id WHERE r.is_refund = 1 GROUP BY m.id, m.name"
+  },
+  {
+    "id": "E46",
+    "split": "eval",
+    "answerable": true,
+    "order_sensitive": false,
+    "sql": "SELECT ROUND(AVG(julianday(ref.purchase_date) - julianday(orig.purchase_date)), 2) FROM receipts ref JOIN receipts orig ON ref.original_receipt_id = orig.id WHERE ref.is_refund = 1"
+  },
+  {
+    "id": "E47",
+    "split": "eval",
+    "answerable": true,
+    "order_sensitive": false,
+    "sql": "SELECT ROUND(COALESCE(SUM(li.line_total), 0), 2) FROM line_items li JOIN receipts r ON li.receipt_id = r.id JOIN merchants m ON r.merchant_id = m.id WHERE li.category_id != m.default_category_id"
+  },
+  {
+    "id": "E48",
+    "split": "eval",
+    "answerable": true,
+    "order_sensitive": false,
+    "sql": "SELECT COUNT(*) FROM (SELECT li.receipt_id FROM line_items li JOIN receipts r ON li.receipt_id = r.id WHERE r.is_refund = 0 GROUP BY li.receipt_id HAVING COUNT(DISTINCT li.category_id) > 1)"
+  },
+  {
+    "id": "E49",
+    "split": "eval",
+    "answerable": false,
+    "order_sensitive": false,
+    "sql": null
+  },
+  {
+    "id": "E50",
+    "split": "eval",
+    "answerable": false,
+    "order_sensitive": false,
+    "sql": null
+  },
+  {
+    "id": "S01",
+    "split": "scratch",
+    "answerable": true,
+    "order_sensitive": false,
+    "sql": "SELECT COUNT(*) FROM receipts WHERE is_refund = 1"
+  },
+  {
+    "id": "S02",
+    "split": "scratch",
+    "answerable": true,
+    "order_sensitive": false,
+    "sql": "SELECT ROUND(COALESCE(SUM(total_amount), 0), 2) FROM receipts WHERE strftime('%Y-%m', purchase_date) = '2025-01'"
+  },
+  {
+    "id": "S03",
+    "split": "scratch",
+    "answerable": true,
+    "order_sensitive": false,
+    "sql": "SELECT ROUND(COALESCE(SUM(li.line_total), 0), 2) FROM line_items li JOIN categories c ON li.category_id = c.id WHERE c.name = 'Transport'"
+  },
+  {
+    "id": "S04",
+    "split": "scratch",
+    "answerable": true,
+    "order_sensitive": false,
+    "sql": "SELECT COUNT(*) FROM receipts r JOIN merchants m ON r.merchant_id = m.id WHERE m.name = 'TechCorner'"
+  },
+  {
+    "id": "S05",
+    "split": "scratch",
+    "answerable": true,
+    "order_sensitive": false,
+    "sql": "SELECT li.item_name, ROUND(li.unit_price, 2) FROM line_items li JOIN receipts r ON li.receipt_id = r.id WHERE r.is_refund = 0 ORDER BY li.unit_price DESC LIMIT 1"
+  },
+  {
+    "id": "S06",
+    "split": "scratch",
+    "answerable": true,
+    "order_sensitive": false,
+    "sql": "SELECT c.name, ROUND(SUM(li.line_total), 2) FROM line_items li JOIN categories c ON li.category_id = c.id GROUP BY c.id, c.name HAVING SUM(li.line_total) > 1000"
+  },
+  {
+    "id": "S07",
+    "split": "scratch",
+    "answerable": true,
+    "order_sensitive": false,
+    "sql": "SELECT ROUND(COALESCE(ABS(SUM(li.line_total)), 0), 2) FROM line_items li JOIN categories c ON li.category_id = c.id JOIN receipts r ON li.receipt_id = r.id WHERE c.name = 'Electronics' AND r.is_refund = 1"
+  },
+  {
+    "id": "S08",
+    "split": "scratch",
+    "answerable": false,
+    "order_sensitive": false,
+    "sql": null
+  }
+]

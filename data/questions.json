@@ -1,0 +1,466 @@
+[
+  {
+    "id": "E01",
+    "split": "eval",
+    "difficulty": "normal",
+    "topic": "simple_filter_agg",
+    "order_sensitive": false,
+    "question": "How many receipts are in the database in total?"
+  },
+  {
+    "id": "E02",
+    "split": "eval",
+    "difficulty": "normal",
+    "topic": "simple_filter_agg",
+    "order_sensitive": false,
+    "question": "How many non-refund purchase receipts are there?"
+  },
+  {
+    "id": "E03",
+    "split": "eval",
+    "difficulty": "normal",
+    "topic": "simple_filter_agg",
+    "order_sensitive": false,
+    "question": "What is the total net spending across all receipts?"
+  },
+  {
+    "id": "E04",
+    "split": "eval",
+    "difficulty": "normal",
+    "topic": "simple_filter_agg",
+    "order_sensitive": false,
+    "question": "What is the total gross spending excluding refunds?"
+  },
+  {
+    "id": "E05",
+    "split": "eval",
+    "difficulty": "normal",
+    "topic": "simple_filter_agg",
+    "order_sensitive": false,
+    "question": "How many merchants are located in Austin?"
+  },
+  {
+    "id": "E06",
+    "split": "eval",
+    "difficulty": "normal",
+    "topic": "simple_filter_agg",
+    "order_sensitive": false,
+    "question": "List all distinct cities where merchants are located."
+  },
+  {
+    "id": "E07",
+    "split": "eval",
+    "difficulty": "normal",
+    "topic": "simple_filter_agg",
+    "order_sensitive": false,
+    "question": "How many line items have a quantity greater than 2?"
+  },
+  {
+    "id": "E08",
+    "split": "eval",
+    "difficulty": "normal",
+    "topic": "simple_filter_agg",
+    "order_sensitive": false,
+    "question": "What is the total sum of line_total for all positive line items?"
+  },
+  {
+    "id": "E09",
+    "split": "eval",
+    "difficulty": "normal",
+    "topic": "simple_filter_agg",
+    "order_sensitive": false,
+    "question": "How many non-refund receipts had a total_amount greater than 100?"
+  },
+  {
+    "id": "E10",
+    "split": "eval",
+    "difficulty": "normal",
+    "topic": "simple_filter_agg",
+    "order_sensitive": false,
+    "question": "What is the earliest purchase_date recorded in the receipts table?"
+  },
+  {
+    "id": "E11",
+    "split": "eval",
+    "difficulty": "normal",
+    "topic": "date_filter",
+    "order_sensitive": false,
+    "question": "What is the total net spending in March 2025?"
+  },
+  {
+    "id": "E12",
+    "split": "eval",
+    "difficulty": "normal",
+    "topic": "date_filter",
+    "order_sensitive": false,
+    "question": "How many non-refund receipts were recorded in July 2025?"
+  },
+  {
+    "id": "E13",
+    "split": "eval",
+    "difficulty": "normal",
+    "topic": "date_filter",
+    "order_sensitive": false,
+    "question": "What is the total net spending in Q1 2025 (January through March)?"
+  },
+  {
+    "id": "E14",
+    "split": "eval",
+    "difficulty": "normal",
+    "topic": "date_filter",
+    "order_sensitive": false,
+    "question": "What is the total gross spending (excluding refunds) in Q2 2025 (April through June)?"
+  },
+  {
+    "id": "E15",
+    "split": "eval",
+    "difficulty": "normal",
+    "topic": "date_filter",
+    "order_sensitive": false,
+    "question": "How many receipts in total occurred in Q3 2025 (July through September)?"
+  },
+  {
+    "id": "E16",
+    "split": "eval",
+    "difficulty": "normal",
+    "topic": "date_filter",
+    "order_sensitive": true,
+    "question": "Show the total net spending for each month of 2025, ordered by month."
+  },
+  {
+    "id": "E17",
+    "split": "eval",
+    "difficulty": "normal",
+    "topic": "date_filter",
+    "order_sensitive": false,
+    "question": "How many non-refund receipts occurred in December 2025?"
+  },
+  {
+    "id": "E18",
+    "split": "eval",
+    "difficulty": "normal",
+    "topic": "date_filter",
+    "order_sensitive": false,
+    "question": "What was the total net spending in the first half of 2025?"
+  },
+  {
+    "id": "E19",
+    "split": "eval",
+    "difficulty": "normal",
+    "topic": "date_filter",
+    "order_sensitive": false,
+    "question": "Which month in 2025 had the highest total net spending? Return the month (YYYY-MM) and the amount."
+  },
+  {
+    "id": "E20",
+    "split": "eval",
+    "difficulty": "normal",
+    "topic": "date_filter",
+    "order_sensitive": true,
+    "question": "Count the number of receipts per month in Q4 2025 (October through December), ordered by month."
+  },
+  {
+    "id": "E21",
+    "split": "eval",
+    "difficulty": "normal",
+    "topic": "multi_table_join",
+    "order_sensitive": false,
+    "question": "What is the total net spending on Groceries?"
+  },
+  {
+    "id": "E22",
+    "split": "eval",
+    "difficulty": "normal",
+    "topic": "multi_table_join",
+    "order_sensitive": false,
+    "question": "What is the total net spending on Dining?"
+  },
+  {
+    "id": "E23",
+    "split": "eval",
+    "difficulty": "normal",
+    "topic": "multi_table_join",
+    "order_sensitive": false,
+    "question": "What is the total net spending at merchants in Austin?"
+  },
+  {
+    "id": "E24",
+    "split": "eval",
+    "difficulty": "normal",
+    "topic": "multi_table_join",
+    "order_sensitive": false,
+    "question": "How many non-refund receipts came from merchants in Chicago?"
+  },
+  {
+    "id": "E25",
+    "split": "eval",
+    "difficulty": "normal",
+    "topic": "multi_table_join",
+    "order_sensitive": false,
+    "question": "What is the total net spending for each category name?"
+  },
+  {
+    "id": "E26",
+    "split": "eval",
+    "difficulty": "normal",
+    "topic": "multi_table_join",
+    "order_sensitive": false,
+    "question": "What is the total net spending at FreshMart?"
+  },
+  {
+    "id": "E27",
+    "split": "eval",
+    "difficulty": "normal",
+    "topic": "multi_table_join",
+    "order_sensitive": false,
+    "question": "How many line items were purchased in the Electronics category (excluding refunds)?"
+  },
+  {
+    "id": "E28",
+    "split": "eval",
+    "difficulty": "normal",
+    "topic": "multi_table_join",
+    "order_sensitive": false,
+    "question": "List all merchant names and their default category names."
+  },
+  {
+    "id": "E29",
+    "split": "eval",
+    "difficulty": "normal",
+    "topic": "multi_table_join",
+    "order_sensitive": false,
+    "question": "What is the total net spending per city?"
+  },
+  {
+    "id": "E30",
+    "split": "eval",
+    "difficulty": "normal",
+    "topic": "multi_table_join",
+    "order_sensitive": false,
+    "question": "What is the total net spending on Pharmacy items in 2025?"
+  },
+  {
+    "id": "E31",
+    "split": "eval",
+    "difficulty": "normal",
+    "topic": "multi_table_join",
+    "order_sensitive": false,
+    "question": "How many distinct merchants had at least one non-refund receipt in Seattle?"
+  },
+  {
+    "id": "E32",
+    "split": "eval",
+    "difficulty": "normal",
+    "topic": "multi_table_join",
+    "order_sensitive": false,
+    "question": "What is the total gross spending on Clothing in Denver?"
+  },
+  {
+    "id": "E33",
+    "split": "eval",
+    "difficulty": "normal",
+    "topic": "having_avg_extreme",
+    "order_sensitive": false,
+    "question": "What is the average total_amount of non-refund receipts?"
+  },
+  {
+    "id": "E34",
+    "split": "eval",
+    "difficulty": "normal",
+    "topic": "having_avg_extreme",
+    "order_sensitive": false,
+    "question": "What is the maximum total_amount of a single non-refund receipt?"
+  },
+  {
+    "id": "E35",
+    "split": "eval",
+    "difficulty": "normal",
+    "topic": "having_avg_extreme",
+    "order_sensitive": false,
+    "question": "Which merchant has the highest total net spending? Return the merchant name and total net spending."
+  },
+  {
+    "id": "E36",
+    "split": "eval",
+    "difficulty": "normal",
+    "topic": "having_avg_extreme",
+    "order_sensitive": true,
+    "question": "List the top 3 categories by total net spending, ordered from highest to lowest."
+  },
+  {
+    "id": "E37",
+    "split": "eval",
+    "difficulty": "normal",
+    "topic": "having_avg_extreme",
+    "order_sensitive": false,
+    "question": "Which merchants have total net spending greater than 500? Return merchant name and total net spending."
+  },
+  {
+    "id": "E38",
+    "split": "eval",
+    "difficulty": "normal",
+    "topic": "having_avg_extreme",
+    "order_sensitive": false,
+    "question": "Which categories have more than 40 line items across all receipts? Return category name and line item count."
+  },
+  {
+    "id": "E39",
+    "split": "eval",
+    "difficulty": "normal",
+    "topic": "having_avg_extreme",
+    "order_sensitive": false,
+    "question": "What is the average unit_price of items in the Electronics category (excluding refunds)?"
+  },
+  {
+    "id": "E40",
+    "split": "eval",
+    "difficulty": "normal",
+    "topic": "having_avg_extreme",
+    "order_sensitive": false,
+    "question": "Which cities have at least 25 non-refund receipts? Return city and receipt count."
+  },
+  {
+    "id": "E41",
+    "split": "eval",
+    "difficulty": "hard",
+    "topic": "hard_time_period",
+    "order_sensitive": false,
+    "question": "How much did I spend net last month?"
+  },
+  {
+    "id": "E42",
+    "split": "eval",
+    "difficulty": "hard",
+    "topic": "hard_time_period",
+    "order_sensitive": false,
+    "question": "What was my total net spending during last spring?"
+  },
+  {
+    "id": "E43",
+    "split": "eval",
+    "difficulty": "hard",
+    "topic": "hard_time_period",
+    "order_sensitive": false,
+    "question": "How many non-refund receipts did I have in the last quarter of last year?"
+  },
+  {
+    "id": "E44",
+    "split": "eval",
+    "difficulty": "hard",
+    "topic": "hard_refund",
+    "order_sensitive": false,
+    "question": "How much money was refunded in total (return as a positive number)?"
+  },
+  {
+    "id": "E45",
+    "split": "eval",
+    "difficulty": "hard",
+    "topic": "hard_refund",
+    "order_sensitive": false,
+    "question": "Which merchants had at least one refund receipt? Return the merchant name and the number of refund receipts."
+  },
+  {
+    "id": "E46",
+    "split": "eval",
+    "difficulty": "hard",
+    "topic": "hard_refund",
+    "order_sensitive": false,
+    "question": "What is the average number of days between an original purchase and its refund?"
+  },
+  {
+    "id": "E47",
+    "split": "eval",
+    "difficulty": "hard",
+    "topic": "hard_mixed_category",
+    "order_sensitive": false,
+    "question": "What is the total net spending on line items whose category differs from the merchant's default category?"
+  },
+  {
+    "id": "E48",
+    "split": "eval",
+    "difficulty": "hard",
+    "topic": "hard_mixed_category",
+    "order_sensitive": false,
+    "question": "How many non-refund receipts contain line items from more than one category?"
+  },
+  {
+    "id": "E49",
+    "split": "eval",
+    "difficulty": "hard",
+    "topic": "hard_unanswerable",
+    "order_sensitive": false,
+    "question": "How much did I spend using a credit card versus cash in 2025?"
+  },
+  {
+    "id": "E50",
+    "split": "eval",
+    "difficulty": "hard",
+    "topic": "hard_unanswerable",
+    "order_sensitive": false,
+    "question": "Which cashier processed the most receipts in Austin?"
+  },
+  {
+    "id": "S01",
+    "split": "scratch",
+    "difficulty": "normal",
+    "topic": "simple_filter_agg",
+    "order_sensitive": false,
+    "question": "How many refund receipts are in the database?"
+  },
+  {
+    "id": "S02",
+    "split": "scratch",
+    "difficulty": "normal",
+    "topic": "date_filter",
+    "order_sensitive": false,
+    "question": "What is the total net spending in January 2025?"
+  },
+  {
+    "id": "S03",
+    "split": "scratch",
+    "difficulty": "normal",
+    "topic": "multi_table_join",
+    "order_sensitive": false,
+    "question": "What is the total net spending on Transport?"
+  },
+  {
+    "id": "S04",
+    "split": "scratch",
+    "difficulty": "normal",
+    "topic": "multi_table_join",
+    "order_sensitive": false,
+    "question": "How many receipts in total were recorded at TechCorner?"
+  },
+  {
+    "id": "S05",
+    "split": "scratch",
+    "difficulty": "normal",
+    "topic": "having_avg_extreme",
+    "order_sensitive": false,
+    "question": "What is the most expensive single line item by unit_price (excluding refunds)? Return the item_name and unit_price."
+  },
+  {
+    "id": "S06",
+    "split": "scratch",
+    "difficulty": "normal",
+    "topic": "having_avg_extreme",
+    "order_sensitive": false,
+    "question": "Which categories have total net spending greater than 1000? Return category name and total net spending."
+  },
+  {
+    "id": "S07",
+    "split": "scratch",
+    "difficulty": "hard",
+    "topic": "hard_refund",
+    "order_sensitive": false,
+    "question": "How much money was refunded for Electronics line items (return as a positive number)?"
+  },
+  {
+    "id": "S08",
+    "split": "scratch",
+    "difficulty": "hard",
+    "topic": "hard_unanswerable",
+    "order_sensitive": false,
+    "question": "What was the average tip percentage left at Dining merchants?"
+  }
+]

@@ -1,0 +1,1 @@
+- `01_vscode_gemini_2026-12-03.md` | VS Code – Gemini | 2026-12-03 | Projekt setup, app.py és tesztlekérdezések elkészítése, átnézése.
