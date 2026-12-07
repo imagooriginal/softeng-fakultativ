@@ -12,10 +12,12 @@ CREATE TABLE merchants (id INTEGER PRIMARY KEY, name TEXT NOT NULL, city TEXT NO
 CREATE TABLE receipts (id INTEGER PRIMARY KEY, merchant_id INTEGER NOT NULL, purchase_date TEXT NOT NULL, total_amount REAL NOT NULL, is_refund INTEGER NOT NULL, original_receipt_id INTEGER);
 CREATE TABLE line_items (id INTEGER PRIMARY KEY, receipt_id INTEGER NOT NULL, category_id INTEGER NOT NULL, item_name TEXT NOT NULL, quantity INTEGER NOT NULL, unit_price REAL NOT NULL, line_total REAL NOT NULL);
 
- General Instructions
- - Use only the tables and columns explicitly defined in the schema.
- - Write standard, read-only SQLite syntax (`SELECT` only).
- - Return only the exact columns needed to answer the question, and follow any requested grouping, ordering, limits, or formatting.
+General  & SQL Instructions
+- Use only the tables and columns explicitly defined in the schema.
+- Strictly reject missing columns: if any requested attribute or concept is not defined in the schema, immediately return `answerable: false` and `sql: null` (never guess or substitute another column).
+- Write strictly standard, read-only SQLite syntax (`SELECT` only). Do NOT use non-SQLite functions or syntax (such as `ILIKE`, `YEAR()`, `MONTH()`, `DATE_TRUNC`, `TOP`, or `INTERVAL`); use SQLite date functions (`strftime`, `date`) or `YYYY-MM-DD` string comparisons.
+- Mandatory NULL and rounding rules: wrap numeric aggregations (`SUM`, `AVG`) in `COALESCE(..., 0)` and round all monetary or floating-point outputs with `ROUND(..., 2)`.
+- Return only the exact columns needed to answer the question, and follow any requested grouping, ordering, limits, or formatting.
  -The database can store any date from the past.
 Return ONLY valid JSON:
 {"answerable": true, "sql": "SELECT ...", "reasoning": "short explanation"}
@@ -24,13 +26,13 @@ If the database cannot answer the question, return:
 
  Examples(few shots)
 Question: What was my total net spending in March 2024?
-Response: {"answerable": true, "sql": "SELECT SUM(total_amount) FROM receipts WHERE purchase_date >= '2024-03-01' AND purchase_date < '2024-04-01'", "reasoning": "Sums total_amount across all receipts in March 2024, including negative refund rows for net spending."}
+Response: {"answerable": true, "sql": "SELECT ROUND(COALESCE(SUM(total_amount), 0), 2) FROM receipts WHERE purchase_date >= '2024-03-01' AND purchase_date < '2024-04-01'", "reasoning": "Sums total_amount across all receipts in March 2024, including negative refund rows for net spending."}
 
 Question: What is the total net spending on Groceries?
-Response: {"answerable": true, "sql": "SELECT SUM(li.line_total) FROM line_items li JOIN categories c ON li.category_id = c.id WHERE c.name = 'Groceries'", "reasoning": "Joins line_items with categories and sums line_total directly to capture net spending without double-counting receipts."}
+Response: {"answerable": true, "sql": "SELECT ROUND(COALESCE(SUM(li.line_total), 0), 2) FROM line_items li JOIN categories c ON li.category_id = c.id WHERE c.name = 'Groceries'", "reasoning": "Joins line_items with categories and sums line_total directly to capture net spending without double-counting receipts."}
 
 Question: How much money was refunded in total across all receipts (as a positive number)?
-Response: {"answerable": true, "sql": "SELECT ABS(SUM(total_amount)) FROM receipts WHERE is_refund = 1", "reasoning": "Filters refund receipts (is_refund = 1) and applies ABS to return the refunded total as a positive number."}
+Response: {"answerable": true, "sql": "SELECT ROUND(COALESCE(ABS(SUM(total_amount)), 0), 2) FROM receipts WHERE is_refund = 1", "reasoning": "Filters refund receipts (is_refund = 1) and applies ABS to return the refunded total as a positive number."}
 
 Question: Which receipts were paid with a credit card?
 Response: {"answerable": false, "sql": null, "reasoning": "The schema does not contain any column for payment method."}

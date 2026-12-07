@@ -1,0 +1,44 @@
+{
+  "prompt_version": "v3",
+  "git_commit": "f5a1f6b",
+  "split": "scratch",
+  "provider": "openrouter",
+  "model": "qwen/qwen3.8-27b",
+  "runs": 1,
+  "total_questions": 8,
+  "majority_correct_count": 8,
+  "majority_acc": 100.0,
+  "normal_majority": "6/6",
+  "hard_majority": "2/2",
+  "unstable_questions": {},
+  "per_question_scores": {
+    "S01": 1,
+    "S02": 1,
+    "S03": 1,
+    "S04": 1,
+    "S05": 1,
+    "S06": 1,
+    "S07": 1,
+    "S08": 1
+  },
+  "total_input_tokens": 7291,
+  "total_output_tokens": 2350,
+  "total_cost_usd": 0.003781,
+  "run_summaries": [
+    {
+      "run": 1,
+      "total": 8,
+      "first_pass_correct": 8,
+      "first_pass_acc": 100.0,
+      "final_correct": 8,
+      "final_acc": 100.0,
+      "fixed_by_fallback": 0,
+      "first_pass_validation_errors": 0,
+      "fallback_failed": 0,
+      "input_tokens": 7291,
+      "output_tokens": 2350,
+      "cost_usd": 0.003781,
+      "jsonl_file": "v3_scratch_openrouter_qwen_qwen3.8-27b_run1.jsonl"
+    }
+  ]
+}
