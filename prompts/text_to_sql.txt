@@ -26,13 +26,25 @@ If the database cannot answer the question, return:
 
  Examples(few shots)
 Question: What was my total net spending in March 2024?
-Response: {"answerable": true, "sql": "SELECT ROUND(COALESCE(SUM(total_amount), 0), 2) FROM receipts WHERE purchase_date >= '2024-03-01' AND purchase_date < '2024-04-01'", "reasoning": "Sums total_amount across all receipts in March 2024, including negative refund rows for net spending."}
+Response: {"answerable": true, "sql": 
+"SELECT ROUND(COALESCE(SUM(total_amount), 0), 2) 
+FROM receipts WHERE purchase_date >= '2024-03-01' 
+AND purchase_date < '2024-04-01'", "reasoning": "Sums total_amount across all receipts in March 2024, including negative refund rows for net spending."}
 
 Question: What is the total net spending on Groceries?
-Response: {"answerable": true, "sql": "SELECT ROUND(COALESCE(SUM(li.line_total), 0), 2) FROM line_items li JOIN categories c ON li.category_id = c.id WHERE c.name = 'Groceries'", "reasoning": "Joins line_items with categories and sums line_total directly to capture net spending without double-counting receipts."}
+Response: {"answerable": true, "sql": 
+"SELECT ROUND(COALESCE(SUM(li.line_total), 0), 2) 
+FROM line_items li JOIN categories c ON li.category_id = c.id 
+WHERE c.name = 'Groceries'", "reasoning": "Joins line_items with categories and sums line_total directly to capture net spending without double-counting receipts."}
 
 Question: How much money was refunded in total across all receipts (as a positive number)?
-Response: {"answerable": true, "sql": "SELECT ROUND(COALESCE(ABS(SUM(total_amount)), 0), 2) FROM receipts WHERE is_refund = 1", "reasoning": "Filters refund receipts (is_refund = 1) and applies ABS to return the refunded total as a positive number."}
+Response: {"answerable": true, "sql": 
+"SELECT ROUND(COALESCE(ABS(SUM(total_amount)), 0), 2) 
+FROM receipts WHERE is_refund = 1", "reasoning": "Filters refund receipts (is_refund = 1) and applies ABS to return the refunded total as a positive number."}
 
 Question: Which receipts were paid with a credit card?
 Response: {"answerable": false, "sql": null, "reasoning": "The schema does not contain any column for payment method."}
+
+- Net spending & refund rule: when a question asks for net spending, do NOT filter on `is_refund` (never add `is_refund = 0`). 
+Refund rows already store negative amounts, so summing all matching rows automatically yields net spending. 
+Only filter on `is_refund` when the question explicitly asks for refunds only (`is_refund = 1`) or non-refund purchases only (`is_refund = 0`).
