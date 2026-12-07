@@ -1,3 +1,84 @@
+kész a python script, ha válaszolt mind2 modell, hogy lehet h az egyik none-al válaszolt, a másik pedig egy sql lekérdezéssel?
+Milyen felületen tudnám jól megjeleníteni az adatbázisomat, és így könnyen kérdéseket írni hozzá, ellenőrizni, hogy jó-e a lekérdezés amit írtak a modellek, és holtudnék utánajárni pontosan mennyibe kerülenk a tokenek ezeknél a szolgáltatóknál?
+
+1. Hogyan lehet, hogy mindkét modell válaszolt, mégis az egyiknél SQL: None lett?
+
+A src/app.py ezt írja ki:
+
+python
+print("SQL:", res["parsed"]["sql"] if res["parsed"] else None)
+
+Ez két teljesen eltérő esetben is None-t eredményez — a Státusz: sor árulja el, melyik történt nálad:
+
+Státusz: ok, de SQL: None (a modell szándékosan sql: null-t adott vissza)
+
+A modell érvényes JSON-t küldött, de {"answerable": false, "sql": null, "reasoning": "..."} értékkel.
+
+Gyakori okok ennél a kódban:
+
+A prompts/text_to_sql.txt megadja a táblasémát, de nem sorolja fel, milyen categories.name értékek léteznek (Groceries, Dining, stb.), ezért egy óvatosabb modell elbizonytalanodhat.
+
+Ha az 1. körben valamilyen validációs hiba történt, a 2. körös fallback üzenet (src/app.py) felkínálja a kiskaput („or set answerable=false and sql=null”), így javítás helyett inkább „feladja”.
+
+Státusz: fallback_failed (res["parsed"] értéke None)
+
+A modell válaszolt, de mindkét körben elbukott a validáción, és a call_and_validate() except ága (src/app.py) parsed: None-t adott vissza.
+
+Tipikus kiváltó okok a jelenlegi implementációban:
+
+Kettős idézőjel sztringhez SQLite-ban: ha a modell pl. WHERE c.name = "Groceries"-t ír 'Groceries' helyett, a sqlglot a "Groceries"-t oszlopnévnek (exp.Column) értelmezi, és a validate_sql() (src/app.py) Nem létező oszlop: Groceries hibával elutasítja.
+
+JSON séma eltérés vagy csonkolás: pl. a modell query kulcsot használt sql helyett, kihagyta a reasoning mezőt, vagy a max_tokens=512 limit miatt félbeszakadt a JSON.
+
+Hogyan látod meg azonnal a pontos okot?
+Jelenleg a main blokk nem írja ki sem a hibaüzenetet, sem a modell reasoning mezőjét. Ha a ask() visszatérési dictionary-jébe (src/app.py) felveszed a "final_error": final["error"] és "raw": final["raw"] mezőket, és kiíratod a first_pass_error-ral és a reasoning-gel együtt, pontosan látszani fog, miért lett None.
+
+2. Milyen felületen érdemes nézegetni és tesztelni az adatbázist?
+
+Mivel a data/receipts.db egy helyi SQLite fájl, ezek a legkényelmesebb eszközök hozzá:
+
+DB Browser for SQLite (https://sqlitebrowser.org/) — A legegyszerűbb, ingyenes, kifejezetten SQLite-ra készült asztali program.
+
+Browse Data fülön táblázatosan szűrve böngészheted a 4 táblát (így könnyű jó tesztkérdéseket kitalálni, pl. refundok vagy eltérő default_category_id esetek alapján).
+
+Execute SQL fülön azonnal le tudod futtatni a modellek által írt SQL-t és a saját referencia-lekérdezésedet is.
+
+DBeaver Community (https://dbeaver.io/) — Ha profibb felületet szeretnél: automatikusan rajzol ER-diagramot a táblák közti idegen kulcsokról, és nagyon jó az SQL-szerkesztője (automatikus kiegészítés, futtatási terv).
+
+Közvetlenül az IDE-ben (VS Code / Cursor / stb.): a SQLite Viewer bővítménnyel egy kattintással táblázatként megnyílik a receipts.db, az SQLTools (+ SQLite driver) bővítménnyel pedig .sql fájlból futtathatsz lekérdezéseket.
+
+Pythonból, webes felületen: a Datasette (pip install datasette, majd datasette data/receipts.db) elindít egy böngészős felületet, ahol kattintással lehet szűrni, csoportosítani és SQL-t futtatni.
+
+3. Hol tudsz pontosan utánajárni a tokenáraknak?
+
+A két általad használt szolgáltató hivatalos oldalai:
+
+OpenAI
+
+Hivatalos árlista: https://platform.openai.com/docs/pricing (és https://openai.com/api/pricing/)
+
+Saját aktuális fogyasztás / költség: https://platform.openai.com/usage
+
+A kódban szereplő gpt-4o-mini / gpt-4o-mini-2024-07-18 ára valóban $0.15 / 1M input token és $0.60 / 1M output token (cached input és Batch API esetén 50% kedvezmény).
+
+Groq
+
+Hivatalos árlista: https://groq.com/pricing/
+
+Modellek listája, kontextusablak és rate limitek: https://console.groq.com/docs/models
+
+Saját fogyasztás és csomag (Free vs. Developer): https://console.groq.com/settings/billing
+
+Megjegyzés a qwen/qwen3.8-27b árához a src/app.py-ban: a Groq Free Tier-én valóban $0.00 (szigorú percenkénti/napi limitekkel), a fizetős Developer Plan-en viszont $0.80 / 1M input token és $4.00 / 1M output token. Ha fair költség-összehasonlítást szeretnél készíteni az OpenAI-jal, érdemes a Developer Plan árait használni (és megjegyezni a dokumentációban, hogy a tesztelés Free Tier-en futott).
+
+Több szolgáltató összehasonlításához egyszerre:
+
+https://artificialanalysis.ai/ (ár, sebesség, minőség összehasonlítás)
+
+LiteLLM gépileg is feldolgozható árlistája: https://github.com/BerriAI/litellm/blob/main/model_prices_and_context_window.json
+
+Ha szeretnéd, szívesen kiegészítem a src/app.py-t a részletesebb hibakiírással (hogy rögtön lássuk, miért lett None), és átnézhetjük együtt a konkrét kimenetet is.
+
 és hogyan tudom használni a db browser for sqlite-ot?
 
 Íme a lépésről lépésre útmutató Windowsra, kifejezetten a data/receipts.db fájlhoz:

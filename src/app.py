@@ -1,4 +1,5 @@
 # src/app.py
+
 import os
 import sqlite3
 import time
@@ -14,6 +15,10 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 DB_PATH = BASE_DIR / "data" / "receipts.db"
 DB_URI = f"file:{DB_PATH.as_posix()}?mode=ro"
 PROMPT_PATH = BASE_DIR / "prompts" / "text_to_sql.txt"
+
+from dotenv import load_dotenv
+
+load_dotenv(BASE_DIR / ".env.local")
 
 SCHEMA_COLUMNS = {
     "categories": {"id", "name"},
