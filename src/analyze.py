@@ -8,9 +8,12 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 RUNS_DIR = BASE_DIR / "runs"
 
 
-def load_summaries(version: str, split: str = "eval") -> list[dict]:
+def load_summaries(version: str, split: str = "eval", provider: str | None = None) -> list[dict]:
     files = sorted(RUNS_DIR.glob(f"{version}_{split}_*_summary.json"))
-    return [json.loads(f.read_text(encoding="utf-8")) for f in files]
+    summaries = [json.loads(f.read_text(encoding="utf-8")) for f in files]
+    if provider:
+        summaries = [s for s in summaries if s["provider"] == provider]
+    return summaries
 
 
 def load_run1_records(summary: dict) -> list[dict]:
@@ -22,8 +25,8 @@ def load_run1_records(summary: dict) -> list[dict]:
     ]
 
 
-def inspect_version(version: str, split: str, show_details: bool) -> None:
-    summaries = load_summaries(version, split)
+def inspect_version(version: str, split: str, show_details: bool, provider: str | None = None) -> None:
+    summaries = load_summaries(version, split, provider)
     if not summaries:
         print(f"No {version} ({split}) summary files found in runs/.")
         return
@@ -89,13 +92,13 @@ def inspect_version(version: str, split: str, show_details: bool) -> None:
                 print(f"    Ref result:   {str(r['ref_result'])[:120]}")
 
 
-def compare_versions(v_old: str, v_new: str, split: str) -> None:
-    old_map = {(s["provider"], s["model"]): s for s in load_summaries(v_old, split)}
-    new_map = {(s["provider"], s["model"]): s for s in load_summaries(v_new, split)}
+def compare_versions(v_old: str, v_new: str, split: str, provider: str | None = None) -> None:
+    old_map = {s["model"]: s for s in load_summaries(v_old, split, provider)}
+    new_map = {s["model"]: s for s in load_summaries(v_new, split, provider)}
 
     print(f"\n================ COMPARISON: {v_old} -> {v_new} ({split}) ================")
-    for key in sorted(set(old_map) & set(new_map)):
-        s_old, s_new = old_map[key], new_map[key]
+    for model in sorted(set(old_map) & set(new_map)):
+        s_old, s_new = old_map[model], new_map[model]
         t_old = (s_old["runs"] // 2) + 1
         t_new = (s_new["runs"] // 2) + 1
 
@@ -109,7 +112,12 @@ def compare_versions(v_old: str, v_new: str, split: str) -> None:
                 regressed.append(qid)
 
         diff_acc = s_new["majority_acc"] - s_old["majority_acc"]
-        print(f"\nModel: {key[0]}/{key[1]}")
+        prov_info = (
+            s_new["provider"]
+            if s_old["provider"] == s_new["provider"]
+            else f"{s_old['provider']} -> {s_new['provider']}"
+        )
+        print(f"\nModel: {model} ({prov_info})")
         print(f"  Accuracy: {s_old['majority_acc']}% -> {s_new['majority_acc']}% ({diff_acc:+.2f} pp)")
         print(f"  Fixed ({len(fixed)}): {', '.join(fixed) if fixed else 'none'}")
         print(f"  REGRESSED ({len(regressed)}): {', '.join(regressed) if regressed else 'none'}")
@@ -120,13 +128,14 @@ def main() -> None:
     parser.add_argument("--version", help="Inspect a single prompt version (e.g. v0)")
     parser.add_argument("--compare", nargs=2, metavar=("OLD", "NEW"), help="Compare two versions (e.g. v0 v1)")
     parser.add_argument("--split", default="eval", choices=["eval", "scratch"])
+    parser.add_argument("--provider", choices=["openai", "groq", "openrouter"], default=None, help="Filter by provider")
     parser.add_argument("--details", action="store_true", help="Print detailed output for failed questions")
     args = parser.parse_args()
 
     if args.version:
-        inspect_version(args.version, args.split, args.details)
+        inspect_version(args.version, args.split, args.details, args.provider)
     if args.compare:
-        compare_versions(args.compare[0], args.compare[1], args.split)
+        compare_versions(args.compare[0], args.compare[1], args.split, args.provider)
 
 
 if __name__ == "__main__":

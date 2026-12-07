@@ -121,7 +121,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="Text-to-SQL kiértékelő script")
     parser.add_argument("--version", required=True, help="Prompt verzió (pl. v0, v1, ..., v5)")
     parser.add_argument("--split", choices=["scratch", "eval"], default="eval")
-    parser.add_argument("--provider", choices=["openai", "groq"], required=True)
+    parser.add_argument("--provider", choices=["openai", "groq", "openrouter"], required=True)
     parser.add_argument("--model", required=True, help="Pontos modellnév")
     parser.add_argument("--runs", type=int, default=1, help="Futtatások száma (evalhez: 3)")
     parser.add_argument("--sleep", type=float, default=0.0, help="Szünet másodpercben kérdések között (Groq-hoz pl. 2.0)")

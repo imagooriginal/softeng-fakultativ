@@ -32,7 +32,8 @@ ALL_COLUMNS = set().union(*SCHEMA_COLUMNS.values())
 MODEL_PRICING = {
     "gpt-4o-mini-2024-07-18": (0.15, 0.60),
     "gpt-4o-mini": (0.15, 0.60),
-    "qwen/qwen3.8-27b": (0.0, 0.0),
+    "qwen/qwen3.8-27b": (0.035, 1.50)
+
 }
 
 
@@ -50,6 +51,11 @@ def get_client(provider: str) -> OpenAI:
             base_url="https://api.groq.com/openai/v1",
             api_key=os.environ["GROQ_API_KEY"],
         )
+    elif provider == "openrouter":
+        return OpenAI(
+        api_key=os.environ["OPENROUTER_API_KEY"],
+        base_url="https://openrouter.ai/api/v1",
+    )
     raise ValueError(f"Ismeretlen provider: {provider}")
 
 
