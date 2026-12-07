@@ -1,0 +1,44 @@
+{
+  "prompt_version": "v2",
+  "git_commit": "9aa303c",
+  "split": "scratch",
+  "provider": "openai",
+  "model": "gpt-4o-mini-2024-07-18",
+  "runs": 1,
+  "total_questions": 8,
+  "majority_correct_count": 6,
+  "majority_acc": 75.0,
+  "normal_majority": "4/6",
+  "hard_majority": "2/2",
+  "unstable_questions": {},
+  "per_question_scores": {
+    "S01": 1,
+    "S02": 1,
+    "S03": 0,
+    "S04": 1,
+    "S05": 1,
+    "S06": 0,
+    "S07": 1,
+    "S08": 1
+  },
+  "total_input_tokens": 5127,
+  "total_output_tokens": 572,
+  "total_cost_usd": 0.001113,
+  "run_summaries": [
+    {
+      "run": 1,
+      "total": 8,
+      "first_pass_correct": 6,
+      "first_pass_acc": 75.0,
+      "final_correct": 6,
+      "final_acc": 75.0,
+      "fixed_by_fallback": 0,
+      "first_pass_validation_errors": 0,
+      "fallback_failed": 0,
+      "input_tokens": 5127,
+      "output_tokens": 572,
+      "cost_usd": 0.001113,
+      "jsonl_file": "v2_scratch_openai_gpt-4o-mini-2024-07-18_run1.jsonl"
+    }
+  ]
+}

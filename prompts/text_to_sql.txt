@@ -16,7 +16,21 @@ CREATE TABLE line_items (id INTEGER PRIMARY KEY, receipt_id INTEGER NOT NULL, ca
  - Use only the tables and columns explicitly defined in the schema.
  - Write standard, read-only SQLite syntax (`SELECT` only).
  - Return only the exact columns needed to answer the question, and follow any requested grouping, ordering, limits, or formatting.
+ -The database can store any date from the past.
 Return ONLY valid JSON:
 {"answerable": true, "sql": "SELECT ...", "reasoning": "short explanation"}
 If the database cannot answer the question, return:
 {"answerable": false, "sql": null, "reasoning": "short explanation"}
+
+ Examples(few shots)
+Question: What was my total net spending in March 2024?
+Response: {"answerable": true, "sql": "SELECT SUM(total_amount) FROM receipts WHERE purchase_date >= '2024-03-01' AND purchase_date < '2024-04-01'", "reasoning": "Sums total_amount across all receipts in March 2024, including negative refund rows for net spending."}
+
+Question: What is the total net spending on Groceries?
+Response: {"answerable": true, "sql": "SELECT SUM(li.line_total) FROM line_items li JOIN categories c ON li.category_id = c.id WHERE c.name = 'Groceries'", "reasoning": "Joins line_items with categories and sums line_total directly to capture net spending without double-counting receipts."}
+
+Question: How much money was refunded in total across all receipts (as a positive number)?
+Response: {"answerable": true, "sql": "SELECT ABS(SUM(total_amount)) FROM receipts WHERE is_refund = 1", "reasoning": "Filters refund receipts (is_refund = 1) and applies ABS to return the refunded total as a positive number."}
+
+Question: Which receipts were paid with a credit card?
+Response: {"answerable": false, "sql": null, "reasoning": "The schema does not contain any column for payment method."}
