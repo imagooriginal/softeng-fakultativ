@@ -57,7 +57,7 @@ version: v4 — Explicit net spending & refund rule (`450a95f`, tag: `prompt-v4`
   - `openrouter/qwen/qwen3.8-27b`: dropped from 8/8 (100%) to **7/8 (87.5%)** (`S06` failed after fallback); despite 25% fewer input tokens, fallback retries increased output tokens and total cost ($0.0044 → $0.0054).
 - Decision: REJECT — not promoted to `eval` and not tagged. Restoring the `Groceries` `line_total` example to fix over-rejection and join granularity.
 
-## version: v5 — Token-efficient compressed prompt, 3 few-shots (`<commit_hash>`, tag: `prompt-v5`) KEPT
+## version: v5 — Token-efficient compressed prompt, 3 few-shots (`117418f`, tag: `prompt-v5`) KEPT
 
 - prompt changes: Kept the compressed `v5a` wording, but restored the single `Groceries` `line_total` few-shot example (3 examples total instead of 4; removed only the March 2024 date-range example).
 - Scratch observations: Performance bounced back to expected levels on `scratch` while retaining token savings.
